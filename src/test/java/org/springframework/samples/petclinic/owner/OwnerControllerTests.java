@@ -54,7 +54,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
+import org.springframework.samples.petclinic.reminder.VisitReminderService;
 /**
  * Test class for {@link OwnerController}
  *
@@ -73,7 +73,9 @@ class OwnerControllerTests {
 
 	@MockitoBean
 	private OwnerRepository owners;
-
+	@MockitoBean
+	private VisitReminderService visitReminderService;
+	
 	private Owner george() {
 		Owner george = new Owner();
 		george.setId(TEST_OWNER_ID);
