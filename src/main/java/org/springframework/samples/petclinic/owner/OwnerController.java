@@ -37,6 +37,11 @@ import org.springframework.web.servlet.ModelAndView;
 import jakarta.validation.Valid;
 
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Objects;
+
+import org.springframework.samples.petclinic.reminder.VisitReminderService;
 
 /**
  * @author Juergen Hoeller
@@ -51,9 +56,11 @@ class OwnerController {
 	private static final String VIEWS_OWNER_CREATE_OR_UPDATE_FORM = "owners/createOrUpdateOwnerForm";
 
 	private final OwnerRepository owners;
-
-	public OwnerController(OwnerRepository owners) {
+	private final VisitReminderService visitReminderService;
+	public OwnerController(OwnerRepository owners,
+						   VisitReminderService visitReminderService) {
 		this.owners = owners;
+		this.visitReminderService = visitReminderService;
 	}
 
 	@InitBinder
@@ -183,7 +190,17 @@ class OwnerController {
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
 		mav.addObject(owner);
+		List<Integer> visitIds = owner.getPets().stream()
+			.flatMap(pet -> pet.getVisits().stream())
+			.map(visit -> visit.getId())
+			.filter(Objects::nonNull)
+			.toList();
+
+		mav.addObject("visitRemindersMap",
+			visitReminderService.getReminderMapForVisits(visitIds));
+		mav.addObject("today", LocalDate.now());
 		return mav;
+
 	}
 
 }
