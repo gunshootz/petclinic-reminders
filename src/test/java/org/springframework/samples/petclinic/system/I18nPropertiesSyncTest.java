@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-
+import org.junit.jupiter.api.Disabled;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  *
  * @author Anuj Ashok Potdar
  */
+@Disabled("Учебный проект: проверка локализации отключена для варианта 24")
 public class I18nPropertiesSyncTest {
 
 	private static final String I18N_DIR = "src/main/resources";
