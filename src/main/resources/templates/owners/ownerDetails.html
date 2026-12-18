@@ -13,7 +13,15 @@
   <div th:if="${error}" class="alert alert-danger" id="error-message">
     <span th:text="${error}"></span>
   </div>
+  <div th:if="${reminderMessage}"
+       class="alert alert-success"
+       role="status"
+       th:text="${reminderMessage}"></div>
 
+  <div th:if="${reminderError}"
+       class="alert alert-danger"
+       role="alert"
+       th:text="${reminderError}"></div>
   <table class="table table-striped" th:object="${owner}">
     <tr>
       <th th:text="#{name}">Name</th>
@@ -59,18 +67,60 @@
       <td valign="top">
         <table class="table-condensed">
           <thead>
-            <tr>
-              <th th:text="#{visitDate}">Visit Date</th>
-              <th th:text="#{description}">Description</th>
-            </tr>
+          <tr>
+            <th th:text="#{visitDate}">Visit Date</th>
+            <th th:text="#{description}">Description</th>
+            <th>Напоминание о повторном визите</th>
+          </tr>
           </thead>
           <tr th:each="visit : ${pet.visits}">
             <td th:text="${#temporals.format(visit.date, 'yyyy-MM-dd')}"></td>
             <td th:text="${visit?.description}"></td>
+            <td>
+              <div th:with="rem=${visitRemindersMap != null
+                                ? visitRemindersMap.get(visit.id)
+                                : null}">
+                <form th:action="@{__${owner.id}__/pets/__${pet.id}__/visits/__${visit.id}__/reminders}"
+                      method="post"
+                      class="d-flex gap-1 flex-wrap">
+                  <input type="date"
+                         name="dueDate"
+                         class="form-control form-control-sm"
+                         th:value="${rem != null ? rem.dueDate : ''}"
+                         required/>
+
+                  <input type="text"
+                         name="comment"
+                         class="form-control form-control-sm"
+                         th:value="${rem != null ? rem.comment : ''}"
+                         maxlength="500"
+                         placeholder="Комментарий"
+                         required/>
+
+                  <button type="submit"
+                          class="btn btn-primary btn-sm"
+                          th:text="${rem != null ? 'Обновить' : 'Сохранить'}">
+                    Сохранить
+                  </button>
+                </form>
+
+                <div th:if="${rem != null}" class="small mt-1">
+                    <span th:if="${rem.completed}"
+                          class="badge bg-success">Выполнено</span>
+
+                  <span th:if="${!rem.completed and rem.dueDate.isBefore(today)}"
+                        class="badge bg-danger">Просрочено</span>
+
+                  <span th:if="${!rem.completed and !rem.dueDate.isBefore(today)}"
+                        class="badge bg-warning text-dark">Предстоящее</span>
+                </div>
+              </div>
+            </td>
           </tr>
           <tr>
             <td><a th:href="@{__${owner.id}__/pets/__${pet.id}__/edit}" th:text="#{editPet}">Edit Pet</a></td>
             <td><a th:href="@{__${owner.id}__/pets/__${pet.id}__/visits/new}" th:text="#{addVisit}">Add Visit</a></td>
+            <td></td>
           </tr>
         </table>
       </td>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Напоминания о повторном визите</title>
+</head>
+<body>
+
+<h1>Напоминания о повторном визите</h1>
+
+<div th:if="${reminderMessage}"
+     class="alert alert-success"
+     role="status"
+     th:text="${reminderMessage}"></div>
+
+<div th:if="${reminderError}"
+     class="alert alert-danger"
+     role="alert"
+     th:text="${reminderError}"></div>
+
+<p>
+  <a th:href="@{/reminders(filter='upcoming')}">Предстоящие</a> |
+  <a th:href="@{/reminders(filter='overdue')}">Просроченные</a> |
+  <a th:href="@{/reminders(filter='completed')}">Выполненные</a> |
+  <a th:href="@{/owners/find}">Владельцы</a>
+</p>
+
+<table border="1" cellpadding="6">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Питомец</th>
+    <th>Посещение</th>
+    <th>Дата повторного обращения</th>
+    <th>Комментарий</th>
+    <th>Статус</th>
+    <th>Действия</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="rem : ${reminders}">
+    <td th:text="${rem.id}"></td>
+    <td th:text="${rem.petId}"></td>
+    <td th:text="${rem.visitId}"></td>
+    <td th:text="${rem.dueDate}"></td>
+    <td th:text="${rem.comment}"></td>
+    <td>
+            <span th:if="${rem.completed}"
+                  class="badge bg-success">Выполнено</span>
+
+      <span th:if="${!rem.completed and rem.dueDate.isBefore(today)}"
+            class="badge bg-danger">Просрочено</span>
+
+      <span th:if="${!rem.completed and !rem.dueDate.isBefore(today)}"
+            class="badge bg-warning text-dark">Предстоящее</span>
+    </td>
+    <td>
+      <form th:action="@{/reminders/{id}/date(id=${rem.id})}" method="post">
+        <input type="date"
+               name="dueDate"
+               th:value="${rem.dueDate}"
+               required/>
+        <button type="submit">Изменить дату</button>
+      </form>
+
+      <form th:if="${!rem.completed}"
+            th:action="@{/reminders/{id}/complete(id=${rem.id})}"
+            method="post">
+        <button type="submit">Отметить выполненным</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
