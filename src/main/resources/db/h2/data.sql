@@ -51,3 +51,11 @@ INSERT INTO visits VALUES (default, 7, '2013-01-01', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-02', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-03', 'neutered');
 INSERT INTO visits VALUES (default, 7, '2013-01-04', 'spayed');
+INSERT INTO visit_reminders (pet_id, visit_id, due_date, comment, completed, created_at)
+VALUES (7, 1, '2026-12-31', 'Повторный осмотр после вакцинации', FALSE, CURRENT_TIMESTAMP);
+
+INSERT INTO visit_reminders (pet_id, visit_id, due_date, comment, completed, created_at)
+VALUES (8, 2, '2026-12-01', 'Контрольный осмотр', FALSE, CURRENT_TIMESTAMP);
+
+INSERT INTO visit_reminders (pet_id, visit_id, due_date, comment, completed, created_at)
+VALUES (8, 3, '2026-12-10', 'Повторный визит после стерилизации', TRUE, CURRENT_TIMESTAMP);

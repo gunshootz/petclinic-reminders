@@ -75,7 +75,7 @@ class OwnerControllerTests {
 	private OwnerRepository owners;
 	@MockitoBean
 	private VisitReminderService visitReminderService;
-	
+
 	private Owner george() {
 		Owner george = new Owner();
 		george.setId(TEST_OWNER_ID);
