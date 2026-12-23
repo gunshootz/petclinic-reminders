@@ -70,7 +70,7 @@
           <tr>
             <th th:text="#{visitDate}">Visit Date</th>
             <th th:text="#{description}">Description</th>
-            <th>Напоминание о повторном визите</th>
+            <th th:text="#{reminder.column}">Reminder</th>
           </tr>
           </thead>
           <tr th:each="visit : ${pet.visits}">
@@ -94,25 +94,28 @@
                          class="form-control form-control-sm"
                          th:value="${rem != null ? rem.comment : ''}"
                          maxlength="500"
-                         placeholder="Комментарий"
+                         th:placeholder="#{reminder.placeholder}"
                          required/>
 
                   <button type="submit"
                           class="btn btn-primary btn-sm"
-                          th:text="${rem != null ? 'Обновить' : 'Сохранить'}">
-                    Сохранить
+                          th:text="${rem != null ? #messages.msg('reminder.update') : #messages.msg('reminder.save')}">
+                    Save
                   </button>
                 </form>
 
                 <div th:if="${rem != null}" class="small mt-1">
                     <span th:if="${rem.completed}"
-                          class="badge bg-success">Выполнено</span>
+                          class="badge bg-success"
+                          th:text="#{reminder.status.completed}">Completed</span>
 
                   <span th:if="${!rem.completed and rem.dueDate.isBefore(today)}"
-                        class="badge bg-danger">Просрочено</span>
+                        class="badge bg-danger"
+                        th:text="#{reminder.status.overdue}">Overdue</span>
 
                   <span th:if="${!rem.completed and !rem.dueDate.isBefore(today)}"
-                        class="badge bg-warning text-dark">Предстоящее</span>
+                        class="badge bg-warning text-dark"
+                        th:text="#{reminder.status.upcoming}">Upcoming</span>
                 </div>
               </div>
             </td>

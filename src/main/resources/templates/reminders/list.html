@@ -2,39 +2,37 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>Напоминания о повторном визите</title>
+  <title th:text="#{reminder.title}">Reminders</title>
 </head>
 <body>
 
-<h1>Напоминания о повторном визите</h1>
+<h1 th:text="#{reminder.title}">Reminders</h1>
 
 <div th:if="${reminderMessage}"
      class="alert alert-success"
-     role="status"
      th:text="${reminderMessage}"></div>
 
 <div th:if="${reminderError}"
      class="alert alert-danger"
-     role="alert"
      th:text="${reminderError}"></div>
 
 <p>
-  <a th:href="@{/reminders(filter='upcoming')}">Предстоящие</a> |
-  <a th:href="@{/reminders(filter='overdue')}">Просроченные</a> |
-  <a th:href="@{/reminders(filter='completed')}">Выполненные</a> |
-  <a th:href="@{/owners/find}">Владельцы</a>
+  <a th:href="@{/reminders(filter='upcoming')}" th:text="#{reminder.filter.upcoming}">Upcoming</a> |
+  <a th:href="@{/reminders(filter='overdue')}" th:text="#{reminder.filter.overdue}">Overdue</a> |
+  <a th:href="@{/reminders(filter='completed')}" th:text="#{reminder.filter.completed}">Completed</a> |
+  <a th:href="@{/owners/find}" th:text="#{reminder.owners}">Owners</a>
 </p>
 
 <table border="1" cellpadding="6">
   <thead>
   <tr>
-    <th>ID</th>
-    <th>Питомец</th>
-    <th>Посещение</th>
-    <th>Дата повторного обращения</th>
-    <th>Комментарий</th>
-    <th>Статус</th>
-    <th>Действия</th>
+    <th th:text="#{reminder.id}">ID</th>
+    <th th:text="#{reminder.pet}">Pet</th>
+    <th th:text="#{reminder.visit}">Visit</th>
+    <th th:text="#{reminder.dueDate}">Due date</th>
+    <th th:text="#{reminder.comment}">Comment</th>
+    <th th:text="#{reminder.status}">Status</th>
+    <th th:text="#{reminder.actions}">Actions</th>
   </tr>
   </thead>
   <tbody>
@@ -46,13 +44,16 @@
     <td th:text="${rem.comment}"></td>
     <td>
             <span th:if="${rem.completed}"
-                  class="badge bg-success">Выполнено</span>
+                  class="badge bg-success"
+                  th:text="#{reminder.status.completed}">Completed</span>
 
       <span th:if="${!rem.completed and rem.dueDate.isBefore(today)}"
-            class="badge bg-danger">Просрочено</span>
+            class="badge bg-danger"
+            th:text="#{reminder.status.overdue}">Overdue</span>
 
       <span th:if="${!rem.completed and !rem.dueDate.isBefore(today)}"
-            class="badge bg-warning text-dark">Предстоящее</span>
+            class="badge bg-warning text-dark"
+            th:text="#{reminder.status.upcoming}">Upcoming</span>
     </td>
     <td>
       <form th:action="@{/reminders/{id}/date(id=${rem.id})}" method="post">
@@ -60,13 +61,13 @@
                name="dueDate"
                th:value="${rem.dueDate}"
                required/>
-        <button type="submit">Изменить дату</button>
+        <button type="submit" th:text="#{reminder.changeDate}">Change date</button>
       </form>
 
       <form th:if="${!rem.completed}"
             th:action="@{/reminders/{id}/complete(id=${rem.id})}"
             method="post">
-        <button type="submit">Отметить выполненным</button>
+        <button type="submit" th:text="#{reminder.complete}">Mark completed</button>
       </form>
     </td>
   </tr>

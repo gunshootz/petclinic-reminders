@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  *
  * @author Anuj Ashok Potdar
  */
-@Disabled("Учебный проект: проверка локализации отключена для варианта 24")
+
 public class I18nPropertiesSyncTest {
 
 	private static final String I18N_DIR = "src/main/resources";
